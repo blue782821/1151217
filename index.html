@@ -1,1 +1,593 @@
-hellow word
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#142d2a">
+	<title>明日運勢卡｜留一點好奇給明天</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			color-scheme: light;
+			--ink: #19332f;
+			--muted: #78827a;
+			--paper: #f5f3eb;
+			--line: #dedfd3;
+			--green: #21463d;
+			--lime: #d5e776;
+			--coral: #e88c6d;
+			--serif: "Noto Serif TC", serif;
+			--sans: "DM Sans", "Noto Serif TC", sans-serif;
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			min-width: 320px;
+			min-height: 100vh;
+			margin: 0;
+			color: var(--ink);
+			background-color: var(--paper);
+			background-image: radial-gradient(#40564a16 .7px, transparent .7px);
+			background-size: 7px 7px;
+			font-family: var(--sans);
+		}
+
+		button { font: inherit; }
+
+		.page-shell {
+			width: min(1120px, calc(100% - 64px));
+			min-height: 100vh;
+			margin: 0 auto;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.topbar {
+			min-height: 82px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			border-bottom: 1px solid var(--line);
+		}
+
+		.brand {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			font-size: 13px;
+			font-weight: 700;
+			letter-spacing: .04em;
+		}
+
+		.brand-mark {
+			width: 30px;
+			height: 30px;
+			display: grid;
+			place-items: center;
+			border-radius: 50%;
+			color: var(--paper);
+			background: var(--green);
+			font-family: var(--serif);
+			font-size: 17px;
+		}
+
+		.top-note {
+			color: var(--muted);
+			font-size: 11px;
+			letter-spacing: .12em;
+			text-transform: uppercase;
+		}
+
+		main {
+			flex: 1;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(340px, .82fr);
+			align-items: center;
+			gap: clamp(32px, 7vw, 100px);
+			padding: 54px 0 62px;
+		}
+
+		.intro { padding-bottom: 12px; }
+
+		.eyebrow {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			margin: 0 0 23px;
+			color: #64746a;
+			font-size: 11px;
+			font-weight: 600;
+			letter-spacing: .16em;
+		}
+
+		.eyebrow::before {
+			width: 25px;
+			height: 1px;
+			background: var(--coral);
+			content: "";
+		}
+
+		h1 {
+			max-width: 570px;
+			margin: 0;
+			font-family: var(--serif);
+			font-size: 58px;
+			font-weight: 500;
+			line-height: 1.32;
+		}
+
+		h1 span {
+			position: relative;
+			z-index: 0;
+			white-space: nowrap;
+		}
+
+		h1 span::after {
+			position: absolute;
+			z-index: -1;
+			right: -3px;
+			bottom: 3px;
+			left: -3px;
+			height: 13px;
+			background: var(--lime);
+			content: "";
+			transform: rotate(-1.5deg);
+		}
+
+		.date-line {
+			margin: 22px 0 0;
+			color: var(--muted);
+			font-size: 13px;
+		}
+
+		.date-line strong {
+			margin-left: 8px;
+			color: var(--ink);
+			font-weight: 600;
+		}
+
+		.draw-area { margin-top: 45px; }
+
+		.draw-prompt {
+			margin: 0 0 15px;
+			color: #66766d;
+			font-size: 12px;
+		}
+
+		.draw-button {
+			min-height: 54px;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 11px;
+			padding: 0 23px;
+			border: 0;
+			border-radius: 3px;
+			color: #fffdf6;
+			background: var(--green);
+			cursor: pointer;
+			font-size: 13px;
+			font-weight: 600;
+			transition: background .2s ease, transform .2s ease;
+		}
+
+		.draw-button:hover { background: #2e5a4d; transform: translateY(-2px); }
+		.draw-button:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+		.draw-button:disabled { cursor: default; opacity: .8; }
+
+		.button-arrow { font-size: 18px; line-height: 1; }
+
+		.reading-note {
+			max-width: 370px;
+			margin: 17px 0 0;
+			color: #7d877f;
+			font-size: 11px;
+			line-height: 1.8;
+		}
+
+		.reading-note span { color: #b1725b; }
+
+		.stage {
+			min-height: 500px;
+			display: grid;
+			place-items: center;
+			position: relative;
+			isolation: isolate;
+		}
+
+		.stage::before {
+			width: min(440px, 100%);
+			aspect-ratio: 1;
+			position: absolute;
+			z-index: -1;
+			border: 1px solid #dfe0d4;
+			border-radius: 50%;
+			content: "";
+		}
+
+		.stage::after {
+			width: min(350px, 82%);
+			aspect-ratio: 1;
+			position: absolute;
+			z-index: -1;
+			border: 1px solid #e6e4d9;
+			border-radius: 50%;
+			content: "";
+		}
+
+		.stage-label {
+			position: absolute;
+			top: 21px;
+			left: 50%;
+			color: #899187;
+			font-size: 9px;
+			letter-spacing: .2em;
+			transform: translateX(-50%);
+			white-space: nowrap;
+		}
+
+		.card-slot {
+			width: 248px;
+			height: 370px;
+			position: relative;
+			perspective: 1200px;
+			transition: transform .35s ease;
+		}
+
+		.stack-card {
+			width: 100%;
+			height: 100%;
+			position: absolute;
+			inset: 0;
+			border: 1px solid #e5e0d1;
+			border-radius: 4px;
+			background-color: #24473d;
+			background-image: url("https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=800&q=85");
+			background-position: center;
+			background-size: cover;
+			box-shadow: 0 16px 35px #273c3024;
+			transition: transform .4s ease;
+		}
+
+		.stack-card::before {
+			position: absolute;
+			inset: 10px;
+			border: 1px solid #e6e9bd7a;
+			content: "";
+		}
+
+		.stack-card::after {
+			position: absolute;
+			inset: 18px;
+			border: 1px solid #e6e9bd42;
+			content: "";
+		}
+
+		.stack-card.back-one { transform: translate(13px, -10px) rotate(5deg); }
+		.stack-card.back-two { transform: translate(-13px, -5px) rotate(-5deg); }
+		.stack-card.front { display: grid; place-items: center; overflow: hidden; }
+
+		.card-art {
+			width: 164px;
+			height: 260px;
+			display: grid;
+			place-items: center;
+			position: relative;
+			border: 1px solid #e8ebc5a6;
+			color: #f4edcf;
+			background: linear-gradient(160deg, #10272027, #11251a9c);
+			font-family: var(--serif);
+			font-size: 12px;
+			letter-spacing: .42em;
+			text-shadow: 0 1px 14px #0e201b;
+			writing-mode: vertical-rl;
+		}
+
+		.card-art::before {
+			width: 87px;
+			height: 87px;
+			position: absolute;
+			top: 37px;
+			left: 50%;
+			border: 1px solid #e8edc9b0;
+			border-radius: 50%;
+			content: "";
+			transform: translateX(-50%);
+			box-shadow: 0 0 0 9px #e8edc91c, 0 0 0 18px #e8edc914;
+		}
+
+		.card-art::after {
+			width: 6px;
+			height: 6px;
+			position: absolute;
+			top: 77px;
+			left: calc(50% - 3px);
+			border-radius: 50%;
+			background: #e9e9b7;
+			box-shadow: -32px 21px 0 -2px #e9e9b7, 34px 30px 0 -2px #e9e9b7, 2px 48px 0 -2px #e9e9b7;
+			content: "";
+		}
+
+		.card-art-mark {
+			position: absolute;
+			right: 0;
+			bottom: 24px;
+			left: 0;
+			color: #e8e9be;
+			font-family: var(--serif);
+			font-size: 22px;
+			text-align: center;
+			writing-mode: horizontal-tb;
+		}
+
+		.fortune-card {
+			width: 100%;
+			height: 100%;
+			position: absolute;
+			inset: 0;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			padding: 30px 22px;
+			border: 1px solid #e4dcc8;
+			border-radius: 4px;
+			background: #fbf8ee;
+			box-shadow: 0 16px 35px #273c3024;
+			opacity: 0;
+			transform: rotateY(180deg);
+			backface-visibility: hidden;
+			transition: transform .65s cubic-bezier(.2,.7,.2,1), opacity .3s ease;
+		}
+
+		.fortune-card::before {
+			position: absolute;
+			inset: 9px;
+			border: 1px solid #d9dbc9;
+			content: "";
+			pointer-events: none;
+		}
+
+		.fortune-card .card-suit {
+			color: #a06a50;
+			font-size: 20px;
+		}
+
+		.fortune-card h2 {
+			margin: 10px 0 3px;
+			font-family: var(--serif);
+			font-size: 27px;
+			font-weight: 500;
+		}
+
+		.fortune-card .card-subtitle {
+			margin: 0;
+			color: #859087;
+			font-size: 9px;
+			letter-spacing: .16em;
+			text-transform: uppercase;
+		}
+
+		.fortune-card .card-divider {
+			width: 32px;
+			height: 1px;
+			margin: 17px 0;
+			background: #d9a286;
+		}
+
+		.fortune-card .card-message {
+			margin: 0;
+			color: #53645a;
+			font-family: var(--serif);
+			font-size: 13px;
+			line-height: 1.9;
+			text-align: center;
+		}
+
+		.fortune-card .card-number {
+			position: absolute;
+			right: 0;
+			bottom: 20px;
+			left: 0;
+			color: #9a9d8e;
+			font-size: 9px;
+			letter-spacing: .2em;
+			text-align: center;
+		}
+
+		.stage.is-revealed .card-slot { transform: translateY(-3px); }
+		.stage.is-revealed .stack-card { transform: rotateY(-180deg); opacity: 0; }
+		.stage.is-revealed .fortune-card { opacity: 1; transform: rotateY(0); }
+
+		.result {
+			width: min(350px, 100%);
+			position: absolute;
+			right: 50%;
+			bottom: 0;
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			padding: 15px 0 0;
+			border-top: 1px solid var(--line);
+			opacity: 0;
+			transform: translate(50%, 8px);
+			transition: opacity .35s ease .25s, transform .35s ease .25s;
+		}
+
+		.stage.is-revealed .result { opacity: 1; transform: translate(50%, 0); }
+
+		.result-item { padding: 0 12px; text-align: center; }
+		.result-item + .result-item { border-left: 1px solid var(--line); }
+		.result-label { display: block; margin-bottom: 5px; color: #8a9287; font-size: 9px; letter-spacing: .08em; }
+		.result-value { color: var(--ink); font-family: var(--serif); font-size: 12px; }
+
+		footer {
+			min-height: 56px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			border-top: 1px solid var(--line);
+			color: #92958b;
+			font-size: 10px;
+		}
+
+		footer span:last-child { letter-spacing: .1em; }
+
+		@media (max-width: 760px) {
+			.page-shell { width: min(100% - 38px, 520px); }
+			.topbar { min-height: 67px; }
+			main { grid-template-columns: 1fr; gap: 12px; padding: 39px 0 44px; }
+			.intro { padding: 0; }
+			.eyebrow { margin-bottom: 16px; }
+			h1 { font-size: 44px; }
+			.date-line { margin-top: 15px; }
+			.draw-area { margin-top: 24px; }
+			.draw-prompt { margin-bottom: 10px; }
+			.reading-note { margin-top: 10px; }
+			.stage { min-height: 430px; margin-top: 3px; }
+			.stage-label { top: 12px; }
+			.card-slot { width: 220px; height: 328px; }
+			.card-art { height: 226px; }
+			.result { bottom: 1px; }
+			footer { min-height: 52px; }
+		}
+
+		@media (max-width: 390px) {
+			.page-shell { width: calc(100% - 32px); }
+			.top-note { font-size: 9px; }
+			main { padding-top: 32px; }
+			h1 { font-size: 38px; }
+			.stage { min-height: 402px; }
+			.card-slot { width: 204px; height: 306px; }
+			.card-art { width: 148px; height: 206px; }
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			*, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+		}
+	</style>
+</head>
+<body>
+	<div class="page-shell">
+		<header class="topbar">
+			<div class="brand"><span class="brand-mark" aria-hidden="true">月</span><span>一日一籤</span></div>
+			<span class="top-note">A little note for tomorrow</span>
+		</header>
+
+		<main>
+			<section class="intro" aria-labelledby="page-title">
+				<p class="eyebrow">給明天的你</p>
+				<h1 id="page-title">留一點好奇<br>給<span>明天</span>。</h1>
+				<p class="date-line">你的明日指引 <strong id="tomorrow-date"></strong></p>
+
+				<div class="draw-area">
+					<p class="draw-prompt" id="draw-prompt">在心裡想一件明天想知道的事。</p>
+					<button class="draw-button" id="draw-button" type="button" aria-controls="fortune-stage" aria-describedby="draw-prompt">
+						<span id="button-label">抽一張明日運勢</span><span class="button-arrow" aria-hidden="true">↗</span>
+					</button>
+					<p class="reading-note"><span>✳</span> 牌卡是一份溫柔的提醒，不是命運的定論。</p>
+				</div>
+			</section>
+
+			<section class="stage" id="fortune-stage" aria-label="明日運勢牌卡" aria-live="polite">
+				<span class="stage-label">YOUR CARD IS WAITING</span>
+				<div class="card-slot">
+					<div class="stack-card back-one" aria-hidden="true"></div>
+					<div class="stack-card back-two" aria-hidden="true"></div>
+					<div class="stack-card front" aria-hidden="true">
+						<div class="card-art"><span>明日指引</span><span class="card-art-mark">✳</span></div>
+					</div>
+					<article class="fortune-card" id="fortune-card" aria-label="抽出的明日運勢" aria-hidden="true">
+						<span class="card-suit" id="card-suit" aria-hidden="true">✳</span>
+						<h2 id="card-title">晨光</h2>
+						<p class="card-subtitle" id="card-subtitle">A fresh beginning</p>
+						<span class="card-divider" aria-hidden="true"></span>
+						<p class="card-message" id="card-message"></p>
+						<span class="card-number" id="card-number"></span>
+					</article>
+				</div>
+				<div class="result" id="result-details" aria-label="明日小指引" aria-hidden="true">
+					<div class="result-item"><span class="result-label">整體運勢</span><span class="result-value" id="luck-level">順風</span></div>
+					<div class="result-item"><span class="result-label">幸運色</span><span class="result-value" id="lucky-color">苔綠</span></div>
+					<div class="result-item"><span class="result-label">幸運時刻</span><span class="result-value" id="lucky-time">午後</span></div>
+				</div>
+			</section>
+		</main>
+
+		<footer><span>把明天，過成自己的樣子。</span><span>NO. <span id="today-number"></span></span></footer>
+	</div>
+
+	<script>
+		const fortunes = [
+			{ title: "晨光", subtitle: "A fresh beginning", suit: "☼", message: "新的想法正在發芽。別急著把每一步都想清楚，先踏出第一步，路會在前方慢慢亮起。", level: "漸入佳境", color: "嫩芽綠", time: "上午 10 點" },
+			{ title: "星河", subtitle: "Trust your own rhythm", suit: "✳", message: "不必和任何人比快。照著自己的節奏前進，那些看似繞遠的路，正在帶你靠近真正想去的地方。", level: "穩穩前行", color: "夜空藍", time: "晚上 8 點" },
+			{ title: "微風", subtitle: "Let it flow", suit: "❋", message: "有些事情放鬆一點，反而更容易找到出口。留一段空白給意外，也許驚喜就在那裡等你。", level: "自在順心", color: "霧白", time: "下午 3 點" },
+			{ title: "山茶", subtitle: "A kind word matters", suit: "✿", message: "今天適合把心意說出口。一句真誠的關心，可能成為某個人一整天最溫柔的片刻。", level: "人緣上升", color: "山茶紅", time: "中午 12 點" },
+			{ title: "潮汐", subtitle: "Rest is part of the journey", suit: "☾", message: "前進和停下都算數。若感到疲憊，就好好休息；照顧自己，也是為下一段旅程儲備力量。", level: "先緩後順", color: "月光銀", time: "傍晚 6 點" },
+			{ title: "果實", subtitle: "Small steps add up", suit: "❈", message: "你默默累積的努力，正比想像中更接近成果。把注意力放回手邊的小事，好消息會慢慢長出來。", level: "收穫可期", color: "金盞花", time: "下午 1 點" },
+			{ title: "遠山", subtitle: "See the bigger picture", suit: "△", message: "眼前的小波折不代表整段旅程。退一步看看全貌，你會發現自己已經走得比想像中更遠。", level: "視野開展", color: "石青色", time: "上午 9 點" },
+			{ title: "燭火", subtitle: "You already know", suit: "✧", message: "答案也許早就在心裡，只是還沒給自己安靜聽見它的時間。相信那個細小但清晰的直覺。", level: "直覺敏銳", color: "琥珀黃", time: "晚上 9 點" },
+			{ title: "花徑", subtitle: "Follow what delights you", suit: "❀", message: "明天記得為喜歡的事留一點時間。不需要很盛大，一杯好喝的茶也能讓平凡日子有了光。", level: "喜悅加倍", color: "桃花粉", time: "下午 4 點" },
+			{ title: "羅盤", subtitle: "Choose your own north", suit: "✥", message: "當選擇變多，先想想什麼對你最重要。方向不必一次定終身，下一個真心的決定就很足夠。", level: "方向明朗", color: "森林綠", time: "上午 11 點" },
+			{ title: "流星", subtitle: "A little courage goes far", suit: "☄", message: "那件想了很久的事，值得一個小小的開始。勇氣不必等到毫不害怕才出現，帶著忐忑也能前行。", level: "勇氣加持", color: "珊瑚橘", time: "晚上 7 點" },
+			{ title: "清泉", subtitle: "Make room for something new", suit: "◇", message: "整理一下桌面、行程，或心裡擱著的煩惱。騰出一點空間，新的好事才有地方停靠。", level: "煥然一新", color: "清泉藍", time: "下午 2 點" }
+		];
+
+		const stage = document.getElementById("fortune-stage");
+		const drawButton = document.getElementById("draw-button");
+		const buttonLabel = document.getElementById("button-label");
+		const fortuneCard = document.getElementById("fortune-card");
+		const resultDetails = document.getElementById("result-details");
+		let lastFortuneIndex = -1;
+
+		function formatDate(date) {
+			return new Intl.DateTimeFormat("zh-TW", {
+				month: "long",
+				day: "numeric",
+				weekday: "long"
+			}).format(date);
+		}
+
+		function displayFortune(fortune, index) {
+			document.getElementById("card-title").textContent = fortune.title;
+			document.getElementById("card-subtitle").textContent = fortune.subtitle;
+			document.getElementById("card-suit").textContent = fortune.suit;
+			document.getElementById("card-message").textContent = fortune.message;
+			document.getElementById("card-number").textContent = `NO. ${String(index + 1).padStart(2, "0")}`;
+			document.getElementById("luck-level").textContent = fortune.level;
+			document.getElementById("lucky-color").textContent = fortune.color;
+			document.getElementById("lucky-time").textContent = fortune.time;
+			fortuneCard.setAttribute("aria-hidden", "false");
+			resultDetails.setAttribute("aria-hidden", "false");
+		}
+
+		function drawFortune() {
+			drawButton.disabled = true;
+			buttonLabel.textContent = "正在為你抽牌…";
+			stage.classList.remove("is-revealed");
+			fortuneCard.setAttribute("aria-hidden", "true");
+			resultDetails.setAttribute("aria-hidden", "true");
+
+			window.setTimeout(() => {
+				let index = Math.floor(Math.random() * fortunes.length);
+				if (fortunes.length > 1 && index === lastFortuneIndex) {
+					index = (index + 1 + Math.floor(Math.random() * (fortunes.length - 1))) % fortunes.length;
+				}
+				lastFortuneIndex = index;
+				displayFortune(fortunes[index], index);
+				stage.classList.add("is-revealed");
+				drawButton.disabled = false;
+				buttonLabel.textContent = "再抽一張明日運勢";
+			}, 420);
+		}
+
+		const tomorrow = new Date();
+		tomorrow.setDate(tomorrow.getDate() + 1);
+		document.getElementById("tomorrow-date").textContent = formatDate(tomorrow);
+		document.getElementById("today-number").textContent = String(new Date().getDate()).padStart(2, "0");
+		drawButton.addEventListener("click", drawFortune);
+	</script>
+</body>
+</html>
